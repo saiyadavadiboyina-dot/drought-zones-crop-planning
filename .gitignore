@@ -1,0 +1,29 @@
+# python
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# keys and passwords
+.env
+.cdsapirc
+.streamlit/secrets.toml
+
+# climate data that can be downloaded again
+4_data/raw/
+4_data/processed/**/*.nc
+4_data/processed/**/*.part
+4_data/processed/**/*.joblib
+4_data/processed/hourly/
+
+# private project documents
+1_ethics/
+2_guidance/
+3_design_figures/
+7_evaluation/
+8_outputs/
+
+# other
+6_app/data_new/
+6_app/data_old/
+*.zip
