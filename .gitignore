@@ -1,5 +1,6 @@
 # python
 .venv/
+.runtime/
 __pycache__/
 .pytest_cache/
 *.pyc
@@ -11,6 +12,8 @@ __pycache__/
 
 # climate data that can be downloaded again
 4_data/raw/
+4_data/input/
+4_data/work/
 4_data/processed/**/*.nc
 4_data/processed/**/*.part
 4_data/processed/**/*.joblib
