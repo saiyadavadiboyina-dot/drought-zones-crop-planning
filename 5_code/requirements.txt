@@ -1,0 +1,21 @@
+# download and processing
+cdsapi
+xarray
+dask
+h5netcdf
+h5py
+netCDF4
+numpy
+pandas
+# indicators and zones
+scipy
+scikit-learn
+# boundary
+geopandas
+regionmask
+# app
+streamlit
+plotly
+matplotlib
+# tests
+pytest
