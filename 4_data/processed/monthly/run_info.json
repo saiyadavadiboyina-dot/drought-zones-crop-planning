@@ -1,0 +1,17 @@
+{
+  "dataset": "reanalysis-era5-land-monthly-means",
+  "source_type": "monthly",
+  "reference_period": "2000-01 to 2025-12",
+  "k": 4,
+  "k_reason": "K = 2 has the highest silhouette score but only separates dry from wet months. K = 4 is the smallest K with a zone centred below SPEI-3 of -1, the usual drought threshold, and repeated starts agree closely.",
+  "seed": 42,
+  "rows_used_to_fit": 100000,
+  "rows_total": 8374030,
+  "versions": {
+    "numpy": "2.6.0",
+    "xarray": "2026.12.0",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1",
+    "dask": "2026.11.0"
+  }
+}

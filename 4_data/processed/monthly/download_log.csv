@@ -1,0 +1,65 @@
+when,dataset,period,file,size_mb,action
+2026-12-29T16:04:33,reanalysis-era5-land-monthly-means,2000,means_2000-01_2000-12.nc,7.87,downloaded
+2026-12-29T16:05:20,reanalysis-era5-land-monthly-means,2001,means_2001-01_2001-12.nc,7.85,downloaded
+2026-12-29T16:05:26,reanalysis-era5-land-monthly-means,2001,means_2001-01_2001-12.nc,7.85,deleted after check
+2026-12-29T16:06:08,reanalysis-era5-land-monthly-means,2002,means_2002-01_2002-12.nc,7.9,downloaded
+2026-12-29T16:07:24,reanalysis-era5-land-monthly-means,2002,means_2002-05_2002-12.nc,5.31,downloaded
+2026-12-29T16:07:29,reanalysis-era5-land-monthly-means,2002,means_2002-05_2002-12.nc,5.31,deleted after check
+2026-12-29T16:08:10,reanalysis-era5-land-monthly-means,2003,means_2003-01_2003-12.nc,7.87,downloaded
+2026-12-29T16:08:17,reanalysis-era5-land-monthly-means,2003,means_2003-01_2003-12.nc,7.87,deleted after check
+2026-12-29T16:08:58,reanalysis-era5-land-monthly-means,2004,means_2004-01_2004-12.nc,7.87,downloaded
+2026-12-29T16:09:05,reanalysis-era5-land-monthly-means,2004,means_2004-01_2004-12.nc,7.87,deleted after check
+2026-12-29T16:10:09,reanalysis-era5-land-monthly-means,2005,means_2005-01_2005-12.nc,7.88,downloaded
+2026-12-29T16:10:16,reanalysis-era5-land-monthly-means,2005,means_2005-01_2005-12.nc,7.88,deleted after check
+2026-12-29T16:11:04,reanalysis-era5-land-monthly-means,2006,means_2006-01_2006-12.nc,7.88,downloaded
+2026-12-29T16:11:10,reanalysis-era5-land-monthly-means,2006,means_2006-01_2006-12.nc,7.88,deleted after check
+2026-12-29T16:12:09,reanalysis-era5-land-monthly-means,2007,means_2007-01_2007-12.nc,7.88,downloaded
+2026-12-29T16:12:15,reanalysis-era5-land-monthly-means,2007,means_2007-01_2007-12.nc,7.88,deleted after check
+2026-12-29T16:13:13,reanalysis-era5-land-monthly-means,2008,means_2008-01_2008-12.nc,7.89,downloaded
+2026-12-29T16:13:20,reanalysis-era5-land-monthly-means,2008,means_2008-01_2008-12.nc,7.89,deleted after check
+2026-12-29T16:14:01,reanalysis-era5-land-monthly-means,2009,means_2009-01_2009-12.nc,7.89,downloaded
+2026-12-29T16:14:08,reanalysis-era5-land-monthly-means,2009,means_2009-01_2009-12.nc,7.89,deleted after check
+2026-12-29T16:14:50,reanalysis-era5-land-monthly-means,2010,means_2010-01_2010-12.nc,7.89,downloaded
+2026-12-29T16:14:56,reanalysis-era5-land-monthly-means,2010,means_2010-01_2010-12.nc,7.89,deleted after check
+2026-12-29T16:15:58,reanalysis-era5-land-monthly-means,2011,means_2011-01_2011-12.nc,7.87,downloaded
+2026-12-29T16:16:04,reanalysis-era5-land-monthly-means,2011,means_2011-01_2011-12.nc,7.87,deleted after check
+2026-12-29T16:16:44,reanalysis-era5-land-monthly-means,2012,means_2012-01_2012-12.nc,7.87,downloaded
+2026-12-29T16:16:50,reanalysis-era5-land-monthly-means,2012,means_2012-01_2012-12.nc,7.87,deleted after check
+2026-12-29T16:17:34,reanalysis-era5-land-monthly-means,2013,means_2013-01_2013-12.nc,7.87,downloaded
+2026-12-29T16:17:40,reanalysis-era5-land-monthly-means,2013,means_2013-01_2013-12.nc,7.87,deleted after check
+2026-12-29T16:18:19,reanalysis-era5-land-monthly-means,2014,means_2014-01_2014-12.nc,7.92,downloaded
+2026-12-29T16:18:26,reanalysis-era5-land-monthly-means,2014,means_2014-01_2014-12.nc,7.92,deleted after check
+2026-12-29T16:19:06,reanalysis-era5-land-monthly-means,2015,means_2015-01_2015-12.nc,7.95,downloaded
+2026-12-29T16:19:13,reanalysis-era5-land-monthly-means,2015,means_2015-01_2015-12.nc,7.95,deleted after check
+2026-12-29T16:19:52,reanalysis-era5-land-monthly-means,2016,means_2016-01_2016-12.nc,7.86,downloaded
+2026-12-29T16:19:59,reanalysis-era5-land-monthly-means,2016,means_2016-01_2016-12.nc,7.86,deleted after check
+2026-12-29T16:20:57,reanalysis-era5-land-monthly-means,2017,means_2017-01_2017-12.nc,7.88,downloaded
+2026-12-29T16:21:03,reanalysis-era5-land-monthly-means,2017,means_2017-01_2017-12.nc,7.88,deleted after check
+2026-12-29T16:23:53,reanalysis-era5-land-monthly-means,2018,means_2018-01_2018-12.nc,7.91,downloaded
+2026-12-29T16:24:00,reanalysis-era5-land-monthly-means,2018,means_2018-01_2018-12.nc,7.91,deleted after check
+2026-12-29T16:24:42,reanalysis-era5-land-monthly-means,2019,means_2019-01_2019-12.nc,7.9,downloaded
+2026-12-29T16:24:49,reanalysis-era5-land-monthly-means,2019,means_2019-01_2019-12.nc,7.9,deleted after check
+2026-12-29T16:25:32,reanalysis-era5-land-monthly-means,2020,means_2020-01_2020-12.nc,7.9,downloaded
+2026-12-29T16:25:39,reanalysis-era5-land-monthly-means,2020,means_2020-01_2020-12.nc,7.9,deleted after check
+2026-12-29T16:26:20,reanalysis-era5-land-monthly-means,2021,means_2021-01_2021-12.nc,7.92,downloaded
+2026-12-29T16:26:27,reanalysis-era5-land-monthly-means,2021,means_2021-01_2021-12.nc,7.92,deleted after check
+2026-12-29T16:27:11,reanalysis-era5-land-monthly-means,2022,means_2022-01_2022-12.nc,7.91,downloaded
+2026-12-29T16:27:19,reanalysis-era5-land-monthly-means,2022,means_2022-01_2022-12.nc,7.91,deleted after check
+2026-12-29T16:28:16,reanalysis-era5-land-monthly-means,2023,means_2023-01_2023-12.nc,7.95,downloaded
+2026-12-29T16:28:22,reanalysis-era5-land-monthly-means,2023,means_2023-01_2023-12.nc,7.95,deleted after check
+2026-12-29T16:29:06,reanalysis-era5-land-monthly-means,2024,means_2024-01_2024-12.nc,7.91,downloaded
+2026-12-29T16:29:13,reanalysis-era5-land-monthly-means,2024,means_2024-01_2024-12.nc,7.91,deleted after check
+2026-12-29T16:29:55,reanalysis-era5-land-monthly-means,2025,means_2025-01_2025-12.nc,7.87,downloaded
+2026-12-29T16:30:02,reanalysis-era5-land-monthly-means,2025,means_2025-01_2025-12.nc,7.87,deleted after check
+2026-12-29T16:34:36,reanalysis-era5-land-monthly-means,2022,means_2022-08_2022-12.nc,3.32,downloaded
+2026-12-29T16:35:16,reanalysis-era5-land-monthly-means,2022,fluxfix_2022-08_2022-12.nc,1.64,downloaded
+2026-12-29T16:35:20,reanalysis-era5-land-monthly-means,2022,means_2022-08_2022-12.nc,3.32,deleted after check
+2026-12-29T16:35:20,reanalysis-era5-land-monthly-means,2022,fluxfix_2022-08_2022-12.nc,1.64,deleted after check
+2026-12-29T16:35:25,reanalysis-era5-land-monthly-means,2023,means_2023-01_2023-12.nc,7.95,downloaded
+2026-12-29T16:35:53,reanalysis-era5-land-monthly-means,2023,fluxfix_2023-01_2023-12.nc,3.93,downloaded
+2026-12-29T16:36:01,reanalysis-era5-land-monthly-means,2023,means_2023-01_2023-12.nc,7.95,deleted after check
+2026-12-29T16:36:01,reanalysis-era5-land-monthly-means,2023,fluxfix_2023-01_2023-12.nc,3.93,deleted after check
+2026-12-29T16:36:30,reanalysis-era5-land-monthly-means,2024,means_2024-01_2024-02.nc,1.37,downloaded
+2026-12-29T16:37:08,reanalysis-era5-land-monthly-means,2024,fluxfix_2024-01_2024-02.nc,0.67,downloaded
+2026-12-29T16:37:09,reanalysis-era5-land-monthly-means,2024,means_2024-01_2024-02.nc,1.37,deleted after check
+2026-12-29T16:37:09,reanalysis-era5-land-monthly-means,2024,fluxfix_2024-01_2024-02.nc,0.67,deleted after check
