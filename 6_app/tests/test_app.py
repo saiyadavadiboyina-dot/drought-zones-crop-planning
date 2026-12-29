@@ -42,7 +42,7 @@ def test_place_and_edges():
 
 def test_live_run():
     at = open_page("method")
-    for k in (2, 5, 6):
+    for k in (2, 3, 5):
         at.slider[1].set_value(k)
         at.button[0].click().run()
         assert not at.exception, k

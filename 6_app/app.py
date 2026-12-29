@@ -12,10 +12,11 @@ st.markdown("""<style>
 h1 {font-size: 2rem !important; letter-spacing: -0.02em; padding-bottom: .2rem !important;}
 h2 {font-size: 1.4rem !important; margin-top: .8rem !important;} h3 {font-size: 1.1rem !important;}
 .lead {font-size: 1.06rem; color: #45525F; max-width: 60rem; margin-bottom: .8rem;}
-.hero {background: linear-gradient(115deg, #0E2A40 0%, #17476E 58%, #1F5FA8 100%); color: #fff; border-radius: 16px; padding: 2.3rem 2.5rem; margin-bottom: 1.2rem;}
+.hero {background: #1F5FA8; color: #fff; border-radius: 16px; padding: 2.3rem 2.5rem 0; margin-bottom: 1.2rem; overflow: hidden;}
+.bar {display: flex; margin: 1.9rem -2.5rem 0;} .bar i {flex: 1; height: 10px;}
 .hero .title {font-size: 2.25rem; font-weight: 700; line-height: 1.18; letter-spacing: -.02em; max-width: 46rem;}
-.hero p {font-size: 1.08rem; color: #D6E4F0; max-width: 48rem; margin: .8rem 0 1.4rem;}
-.facts {display: flex; flex-wrap: wrap; gap: 2.4rem;} .facts b {display: block; font-size: 1.5rem;} .facts span {color: #B9CFE2; font-size: .9rem;}
+.hero p {font-size: 1.08rem; color: #fff; max-width: 48rem; margin: .8rem 0 1.4rem;}
+.facts {display: flex; flex-wrap: wrap; gap: 2.4rem;} .facts b {display: block; font-size: 1.5rem;} .facts span {color: #fff; font-size: .9rem;}
 .zone {border-top: 6px solid; padding: .8rem 1rem; background: #F3F6F9; border-radius: 10px; height: 100%; min-height: 11rem;}
 .zone b {display: block; margin-bottom: .25rem;} .zone span {color: #45525F; font-size: .92rem;}
 .step {display: inline-block; background: #1F5FA8; color: #fff; border-radius: 6px; padding: .1rem .6rem; font-size: .82rem; font-weight: 600;}
@@ -24,10 +25,11 @@ h2 {font-size: 1.4rem !important; margin-top: .8rem !important;} h3 {font-size: 
 .result {border-left: 8px solid; border-radius: 10px; padding: 1rem 1.3rem; background: #F3F6F9; margin: .4rem 0 1rem;}
 .result b {font-size: 1.15rem;} .result p {margin: .3rem 0 0; color: #33404C;}
 [data-testid="stMetric"] {background: #F3F6F9; border-radius: 10px; padding: .8rem 1rem;}
-a[data-testid="stPageLink-NavLink"] {background: #E6EFF8; border-radius: 8px; padding: .5rem .8rem; justify-content: center; transition: background .15s;}
-a[data-testid="stPageLink-NavLink"]:hover {background: #CFE0F1;}
-a[data-testid="stPageLink-NavLink"] p {color: #17476E !important; font-weight: 600;}
-@media (max-width: 700px) {.hero {padding: 1.4rem;} .hero .title {font-size: 1.6rem;} .facts {gap: 1.2rem;} .task, .zone {min-height: 0;}}
+a[data-testid="stPageLink-NavLink"] {background: #fff; border: 1.5px solid #1F5FA8; border-radius: 8px; padding: .5rem .8rem; justify-content: center; transition: background .15s;}
+a[data-testid="stPageLink-NavLink"]:hover {background: #1F5FA8;}
+a[data-testid="stPageLink-NavLink"]:hover p {color: #fff !important;}
+a[data-testid="stPageLink-NavLink"] p {color: #1F5FA8 !important; font-weight: 600;}
+@media (max-width: 700px) {.hero {padding: 1.4rem 1.4rem 0;} .bar {margin: 1.4rem -1.4rem 0;} .hero .title {font-size: 1.6rem;} .facts {gap: 1.2rem;} .task, .zone {min-height: 0;}}
 </style>""", unsafe_allow_html=True)
 
 s = store.load()
@@ -108,10 +110,11 @@ TASKS = [
 
 
 def overview():
+    bar = "".join(f'<i style="background:{c}"></i>' for c in COLOURS[:3])
     st.markdown(f"""<div class="hero"><div class="title">Drought and water-stress zones for crop planning in India</div>
 <p>See where dry weather, dry soil and heat happen together, and use 26 years of climate history to discuss sowing, irrigation and crop choice.</p>
 <div class="facts"><div><b>2000 to 2025</b><span>Period covered</span></div><div><b>{len(s.lat):,}</b><span>Locations of about 9 to 11 km</span></div>
-<div><b>{M["rows_total"] / 1e6:.1f} million</b><span>Records grouped</span></div><div><b>{M["k"]}</b><span>Clear zones</span></div></div></div>""", unsafe_allow_html=True)
+<div><b>{M["rows_total"] / 1e6:.1f} million</b><span>Records grouped</span></div><div><b>{M["k"]}</b><span>Clear zones</span></div></div><div class="bar">{bar}</div></div>""", unsafe_allow_html=True)
     st.header("Start here")
     for col, (page, n, title, text, label) in zip(st.columns(4), TASKS):
         with col, st.container(border=True):
@@ -474,7 +477,7 @@ def method():
         a, b, c = st.columns([1.4, 1.2, 1])
         yrs = a.slider("Years to use", min(YEARS), max(YEARS), (2000, 2025))
         season = b.selectbox("Season", ["All months", "Monsoon (June to September)", "Winter crop start (October and November)"])
-        k = c.slider("Number of groups (K)", 2, 6, 4)
+        k = c.slider("Number of groups (K)", 2, 5, 4)
         use = st.multiselect("Indicators", list(store.LABELS), list(store.LABELS), format_func=store.LABELS.get)
         go = st.form_submit_button("Run", type="primary")
     if go:
@@ -504,7 +507,7 @@ def method():
                 times = s.when(range(yrs[0], yrs[1] + 1), months)
                 t = st.select_slider("Month to map", [s.months[i] for i in times], s.months[times[-1]])
                 pal = {2: [0, 3], 3: [0, 2, 3], 4: [0, 1, 2, 3]}.get(k)
-                colours = [COLOURS[i] for i in pal] if pal else ["#B4500B", "#E0A32E", "#C9CFD5", "#8FC3E8", "#5BA4D9", "#1F5FA8"][:k - 1] + ["#1F5FA8"]
+                colours = [COLOURS[i] for i in pal] if pal else [*COLOURS[:2], "#C9CFD5", *COLOURS[2:]]
                 show(charts.india(s, store.apply_run(s, r, s.months.index(t), use), colours, [f"Group {i}" for i in range(1, k + 1)], 480), "lmap")
 
     st.header("Why four zones")

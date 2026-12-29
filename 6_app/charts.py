@@ -8,7 +8,7 @@ ZONES = {
     4: ("Wet and cool", "#1F5FA8"),
 }
 INK, MUTED, GRID = "#1E2A36", "#5B6875", "#E3E8ED"
-DIVERGING = [[0, "#B4500B"], [0.25, "#E6B98A"], [0.5, "#EEF0F2"], [0.75, "#9CC4E4"], [1, "#1F5FA8"]]
+DIVERGING = [[0, "#B4500B"], [0.25, "#E0A32E"], [0.5, "#EEF0F2"], [0.75, "#5BA4D9"], [1, "#1F5FA8"]]
 
 
 def style(fig, height, title_y=None, title_x=None):
@@ -63,7 +63,7 @@ def finish_map(fig, s, height, box, marker):
 
 
 def yearly(table, highlight, title):
-    colours = [ZONES[1][1] if y in highlight else "#D9B79C" for y in table.index]
+    colours = [ZONES[1][1] if y in highlight else ZONES[2][1] for y in table.index]
     fig = go.Figure(go.Bar(x=table.index, y=table[1], marker=dict(color=colours, cornerradius=4),
                            text=[f"{v:.0f}%" if y in highlight else "" for y, v in table[1].items()], textposition="outside",
                            hovertemplate="%{x}: %{y:.0f}%<extra></extra>"))
@@ -98,7 +98,7 @@ def stacked(table, colours, names):
 
 def strength_map(s, values):
     fig = go.Figure(go.Heatmap(x=s.lons, y=s.lats, z=s.grid(values), zmin=0, zmax=1, hoverongaps=False,
-                               colorscale=[[0, "#EEF3F8"], [0.5, "#7DB2DC"], [1, "#12406F"]],
+                               colorscale=[[0, "#EEF0F2"], [0.5, "#5BA4D9"], [1, "#1F5FA8"]],
                                colorbar=dict(title=dict(text="Strength of link (correlation)", side="right"), thickness=12, len=0.7),
                                hovertemplate="%{z:.2f}<br>%{y:.1f} N, %{x:.1f} E<extra></extra>"))
     return finish_map(fig, s, 540, None, None)
@@ -116,7 +116,7 @@ def fading(series):
 
 
 def columns(values, highlight, title):
-    fig = go.Figure(go.Bar(x=values.index, y=values, marker=dict(color=["#B4500B" if y in highlight else "#B9C4CE" for y in values.index], cornerradius=4),
+    fig = go.Figure(go.Bar(x=values.index, y=values, marker=dict(color=["#B4500B" if y in highlight else ZONES[3][1] for y in values.index], cornerradius=4),
                            text=[str(y) if y in highlight else "" for y in values.index], textposition="outside",
                            hovertemplate="%{x}: %{y:.2f}<extra></extra>"))
     fig.add_hline(y=0, line=dict(color=MUTED, width=1))
