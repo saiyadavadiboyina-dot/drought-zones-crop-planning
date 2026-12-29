@@ -4,24 +4,14 @@ This project uses ERA5-Land climate data for India (2000 to 2025) to find areas 
 
 ## Run the app
 
-You need Python 3.12 or newer. The app data is already included.
+| Computer | Open the app | Repeat the full process |
+|---|---|---|
+| Windows | `Start (Windows).bat` | `Run everything (Windows).bat` |
+| Mac | `Start (Mac).command` | `Run everything (Mac).command` |
 
-Windows:
+Double-click the file. The first start installs Python and the packages inside the project folder and needs the internet. After that it opens straight away.
 
-1. Double-click `setup.bat` (first time only).
-2. Double-click `Start app.bat`.
-
-Any computer, using the terminal:
-
-```
-python -m venv .venv
-.venv\Scripts\activate          (Mac or Linux: source .venv/bin/activate)
-pip install -r 6_app/requirements.txt
-cd 6_app
-streamlit run app.py
-```
-
-The app opens at http://localhost:8501.
+`Run everything` needs the climate data in `4_data/input`. It is in the shared zip but not in this repository because of its size. The section on the data pipeline explains how to download it.
 
 ## Folders
 
@@ -30,6 +20,7 @@ The app opens at http://localhost:8501.
 | 4_data | India boundary and result tables |
 | 5_code | Data pipeline: download, indicators, zones, export |
 | 6_app | Streamlit app and its data |
+| tools | Setup and start scripts, and package versions |
 
 ## App pages
 
@@ -49,13 +40,13 @@ The app opens at http://localhost:8501.
 This is only needed to build the results again. It downloads the climate data, so it needs a free account from the [Climate Data Store](https://cds.climate.copernicus.eu/how-to-api) and its key saved in a file called `.cdsapirc` in your home folder.
 
 ```
-pip install -r 5_code/requirements.txt
+pip install -r tools/requirements-full.txt
 cd 5_code
 python run_pipeline.py download --source monthly
-python run_pipeline.py indicators --source monthly
-python run_pipeline.py cluster --source monthly --k 4 --reason "smallest K with a drought zone"
-python run_pipeline.py export --source monthly
+python run_pipeline.py pack --source monthly
 ```
+
+Then open `Run everything` to build the results.
 
 Use `--source hourly` to build the monthly values from hourly data. This takes about two days. It works one month at a time, deletes each raw file after checking it, and continues where it stopped.
 
@@ -64,7 +55,7 @@ The results in this repository use the monthly data.
 ## Run the tests
 
 ```
-pip install -r 5_code/requirements.txt
+pip install -r tools/requirements-full.txt pytest
 pytest
 ```
 
