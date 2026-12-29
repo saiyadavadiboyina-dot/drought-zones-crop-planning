@@ -71,10 +71,13 @@ def available(paths, m):
 def load_cells(paths, start, end, boundary):
     """Read month by month and keep only India land cells, so memory stays low."""
     wanted = months(start, end)
-    try:
-        missing = [m for m in wanted if not available(paths, m)]
-    except OSError as e:
-        raise ValueError(f"A climate data file is damaged. Unzip the project again to replace it ({e.args[0]})") from e
+    missing = []
+    for m in wanted:
+        try:
+            if not available(paths, m):
+                missing.append(m)
+        except OSError as e:
+            raise ValueError(f"The climate data for {m[:4]} is damaged. Unzip the project again to replace it") from e
     if missing:
         raise FileNotFoundError(f"{len(missing)} months missing, first: {missing[0]}")
     keep = None
