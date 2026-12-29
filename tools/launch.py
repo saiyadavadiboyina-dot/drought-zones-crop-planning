@@ -130,7 +130,7 @@ def run_all():
         say("\nStep 4 of 4: saving the results for the app")
         export.run(source, data=work)
         final = c.Paths(source).results
-        for n in ("k_comparison.csv", "zone_profiles.csv", "run_info.json"):
+        for n in ("k_comparison.csv", "zone_profiles.csv", "run_info.json", "kmeans.joblib"):
             shutil.copy2(c.Paths(source, work).results / n, final / n)
     finally:
         shutil.rmtree(work, ignore_errors=True)
