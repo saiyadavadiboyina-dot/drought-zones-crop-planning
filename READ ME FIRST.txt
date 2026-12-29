@@ -1,0 +1,45 @@
+DROUGHT AND WATER-STRESS ZONES FOR CROP PLANNING
+
+WHAT YOU NEED
+- Windows 10 or 11, or a Mac with macOS 12 or newer
+- About 2 GB of free space
+- The internet for the first start only
+You do not need to install Python. You do not need an administrator password.
+
+BEFORE YOU START
+Unzip the whole folder first. Do not run it from inside the zip.
+A short place such as Documents works best.
+
+WINDOWS
+1. Double-click "Start (Windows)".
+2. If a blue box says "Windows protected your PC", click "More info", then "Run anyway".
+3. The first start takes a few minutes. After that it opens quickly.
+
+MAC
+1. Double-click "Start (Mac)".
+2. If the Mac blocks it, open System Settings, then Privacy & Security, scroll down
+   and click "Open Anyway". On older versions, hold Control, click the file and choose Open.
+3. If it says you do not have permission, open Terminal, type  bash  and a space,
+   drag the file into the window and press Enter.
+
+The app opens in your web browser. Keep the small black window open while you use it.
+Close that window to stop the app.
+
+THE TWO FILES
+Start            Opens the app with the saved results.
+Run everything   Repeats the full process from the climate data to the zones, then opens
+                 the app. It takes a few minutes. Close the app before using it.
+
+The full process starts from the ERA5-Land monthly values that are included in this folder.
+It does not download them again.
+
+IF SOMETHING GOES WRONG
+- Read the line that starts with PROBLEM. It says what to do.
+- Open the same file again. It continues where it stopped.
+- If a full run fails, the earlier results stay in place and Start still works.
+- To set it up again from the beginning, delete the folder called ".runtime" and use Start.
+
+DATA AND LICENCE
+ERA5-Land monthly averaged data, Copernicus Climate Change Service, licence CC BY 4.0
+https://doi.org/10.24381/cds.68d2bb30
+India boundary: Natural Earth, public domain, https://www.naturalearthdata.com/
