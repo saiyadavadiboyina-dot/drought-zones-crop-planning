@@ -1,13 +1,13 @@
 """All tests use made-up data in a temporary folder. No real data is touched."""
+import json
 import sys
 from pathlib import Path
 
-import geopandas as gpd
 import numpy as np
 import pandas as pd
 import pytest
 import xarray as xr
-from shapely.geometry import box
+from shapely.geometry import box, mapping
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import cluster
@@ -124,6 +124,13 @@ def test_ice_and_lakes_are_not_assessed():
     assert indicators.assessed(v, month).tolist() == [False, False, True]
 
 
+def test_damaged_input_gives_a_plain_message(tmp_path):
+    (tmp_path / "input").mkdir()
+    (tmp_path / "input" / "era5land_monthly_2000.nc").write_bytes(b"broken")
+    with pytest.raises(ValueError, match="damaged"):
+        indicators.run("monthly", "2000-01", "2011-12", data=tmp_path)
+
+
 def test_lag_strength_finds_the_right_delay():
     import export
     x = np.random.default_rng(5).normal(size=(200, 3))
@@ -142,9 +149,16 @@ def test_kmeans_finds_known_groups_and_orders_them():
 def test_full_run(tmp_path):
     b = tmp_path / "boundary"
     b.mkdir()
-    gpd.GeoDataFrame(geometry=[box(75.25, 19.9, 75.8, 20.5)], crs=4326).to_file(b / "area.geojson")
+    area = {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {}, "geometry": mapping(box(75.25, 19.9, 75.8, 20.5))}]}
+    (b / "area.geojson").write_text(json.dumps(area))
     ingest.run("monthly", "2000-01", "2011-12", client=FakeCopernicus(), data=tmp_path)
     ds = indicators.run("monthly", "2000-01", "2011-12", data=tmp_path, boundary=b)
+    # the packed yearly files give the same result as the monthly files
+    indicators.pack("monthly", "2000-01", "2011-12", data=tmp_path, boundary=b)
+    for f in c.Paths("monthly", tmp_path).monthly.glob("*.nc"):
+        f.unlink()
+    again = indicators.run("monthly", "2000-01", "2011-12", data=tmp_path, boundary=b)
+    np.testing.assert_array_equal(ds.spei3.values, again.spei3.values)
     assert ds.sizes["time"] == 142 and float(ds.longitude.min()) > 75.25
     prof = cluster.run("monthly", ks=range(2, 5), data=tmp_path)
     assert prof.share_percent.sum() == pytest.approx(100)

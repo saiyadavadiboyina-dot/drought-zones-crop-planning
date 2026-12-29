@@ -2,12 +2,12 @@
 import json
 import shutil
 
-import geopandas as gpd
 import numpy as np
 import pandas as pd
 import xarray as xr
 
 import config as c
+from indicators import boundary_shape
 
 SCALE = {"spei3": 1000, "spei3_temp": 1000, "sm1_z": 1000, "sm2_z": 1000, "t2m_z": 1000, "rain_mm": 1, "pet_mm": 1}
 
@@ -46,8 +46,7 @@ def run(source, data=c.DATA, boundary=c.BOUNDARY, out=c.ROOT / "6_app" / "data")
     meta["profiles"] = pd.read_csv(r / "zone_profiles.csv").to_dict("records")
     meta["k_comparison"] = pd.read_csv(r / "k_comparison.csv").to_dict("records")
     (tmp / "meta.json").write_text(json.dumps(meta, indent=1))
-    shape = gpd.read_file(next(p for p in boundary.iterdir() if p.suffix in (".geojson", ".shp", ".gpkg", ".json")))
-    line = shape.to_crs(4326).dissolve().geometry.iloc[0].simplify(0.03)
+    line = boundary_shape(boundary).simplify(0.03)
     parts = [g for g in getattr(line, "geoms", [line]) if g.area > 0.02]
     x, y = [], []
     for g in parts:

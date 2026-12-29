@@ -1,7 +1,10 @@
 """SPEI-3 and standardised anomalies for each location and calendar month."""
+import json
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
-import regionmask
+import shapely
 import xarray as xr
 from scipy.special import ndtri
 
@@ -9,40 +12,92 @@ import config as c
 from ingest import months
 
 
-def india_mask(ds, folder=c.BOUNDARY):
-    import geopandas as gpd
-    files = [f for ext in ("*.shp", "*.geojson", "*.gpkg", "*.json") for f in sorted(folder.glob(ext))]
+def boundary_shape(folder=c.BOUNDARY):
+    """India boundary from the single GeoJSON file (longitude and latitude)."""
+    files = sorted(folder.glob("*.geojson"))
     if len(files) != 1:
-        raise FileNotFoundError(f"Put exactly one India boundary file in {folder} (found {len(files)})")
-    shape = gpd.read_file(files[0])
-    if shape.crs is None:
-        raise ValueError("The boundary file has no coordinate system")
-    shape = shape.to_crs(4326).dissolve()
-    return regionmask.mask_geopandas(shape, ds.longitude, ds.latitude).notnull()
+        raise FileNotFoundError(f"Put exactly one India boundary .geojson file in {folder} (found {len(files)})")
+    data = json.loads(files[0].read_text(encoding="utf-8"))
+    shape = shapely.union_all([shapely.geometry.shape(f["geometry"]) for f in data["features"]])
+    shapely.prepare(shape)
+    return shape
+
+
+def india_mask(ds, folder=c.BOUNDARY):
+    x, y = np.meshgrid(ds.longitude.values, ds.latitude.values)
+    return xr.DataArray(shapely.contains_xy(boundary_shape(folder), x, y), dims=("latitude", "longitude"),
+                        coords={"latitude": ds.latitude, "longitude": ds.longitude})
+
+
+def pack(source, start=c.START, end=c.END, data=c.DATA, boundary=c.BOUNDARY):
+    """Save the monthly values as one small file per year, keeping India only."""
+    paths = c.Paths(source, data)
+    paths.packed = Path(data) / "input"
+    paths.packed.mkdir(exist_ok=True)
+    mask = None
+    for year in sorted({m[:4] for m in months(start, end)}):
+        parts = []
+        for m in months(max(start, f"{year}-01"), min(end, f"{year}-12")):
+            with xr.open_dataset(paths.month(m), engine="h5netcdf") as ds:
+                parts.append(ds.load())
+        ds = xr.concat(parts, "time")
+        if mask is None:
+            mask = india_mask(ds, boundary)
+        out = ds.where(mask).astype("float32")
+        out.attrs = {"source": c.DATASET[source], "source_type": source, "area": "India"}
+        out.to_netcdf(paths.year_file(year), engine="h5netcdf",
+                      encoding={v: {"zlib": True, "complevel": 6, "shuffle": True} for v in out.data_vars})
+    print("Packed", source, "input data")
+
+
+def open_month(paths, m):
+    """One month from the monthly files, or from the packed yearly file."""
+    if paths.month(m).exists():
+        with xr.open_dataset(paths.month(m), engine="h5netcdf") as ds:
+            return ds.load()
+    with xr.open_dataset(paths.year_file(m[:4]), engine="h5netcdf") as ds:
+        return ds.sel(time=[f"{m}-01"]).load()
+
+
+def available(paths, m):
+    if paths.month(m).exists():
+        return True
+    if not paths.year_file(m[:4]).exists():
+        return False
+    with xr.open_dataset(paths.year_file(m[:4]), engine="h5netcdf") as ds:
+        return np.datetime64(f"{m}-01") in ds.time.values
 
 
 def load_cells(paths, start, end, boundary):
     """Read month by month and keep only India land cells, so memory stays low."""
     wanted = months(start, end)
-    missing = [m for m in wanted if not paths.month(m).exists()]
+    try:
+        missing = [m for m in wanted if not available(paths, m)]
+    except OSError as e:
+        raise ValueError(f"A climate data file is damaged. Unzip the project again to replace it ({e.args[0]})") from e
     if missing:
         raise FileNotFoundError(f"{len(missing)} months missing, first: {missing[0]}")
     keep = None
     out = {}
     for i, m in enumerate(wanted):
-        with xr.open_dataset(paths.month(m), engine="h5netcdf") as ds:
-            if ds.attrs.get("source_type") != paths.source:
-                raise ValueError(f"{m} is not from the {paths.source} source")
-            if keep is None:
-                land = np.isfinite(ds.t2m_c.isel(time=0).values)
-                keep = land & india_mask(ds, boundary).values
-                if not keep.any():
-                    raise ValueError("The boundary does not overlap the data")
-                iy, ix = np.nonzero(keep)
-                lat, lon = ds.latitude.values[iy], ds.longitude.values[ix]
-                out = {v: np.empty((len(wanted), len(iy)), "float32") for v in c.LIMITS}
-            for v in out:
-                out[v][i] = ds[v].values[0][keep]
+        try:
+            ds = open_month(paths, m)
+        except (OSError, RuntimeError, KeyError) as e:
+            raise ValueError(f"The climate data for {m[:4]} is damaged. Unzip the project again to replace it") from e
+        if ds.attrs.get("source_type") != paths.source:
+            raise ValueError(f"{m} is not from the {paths.source} source")
+        if keep is None:
+            land = np.isfinite(ds.t2m_c.isel(time=0).values)
+            keep = land & india_mask(ds, boundary).values
+            if not keep.any():
+                raise ValueError("The boundary does not overlap the data")
+            iy, ix = np.nonzero(keep)
+            lat, lon = ds.latitude.values[iy], ds.longitude.values[ix]
+            out = {v: np.empty((len(wanted), len(iy)), "float32") for v in c.LIMITS}
+        for v, (low, high) in c.LIMITS.items():
+            out[v][i] = ds[v].values[0][keep]
+            if out[v][i].min() < low or out[v][i].max() > high:
+                raise ValueError(f"{m}: {v} has values that are not possible, the input file may be damaged")
     if not all(np.isfinite(a).all() for a in out.values()):
         raise ValueError("Gaps found inside India")
     return pd.DatetimeIndex([f"{m}-01" for m in wanted]), lat, lon, out

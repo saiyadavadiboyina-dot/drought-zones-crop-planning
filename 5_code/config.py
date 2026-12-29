@@ -41,10 +41,15 @@ class Paths:
         self.source = source
         self.raw = Path(data) / "raw" / source
         self.monthly = Path(data) / "processed" / source / "monthly_values"
+        self.packed = next((p for p in (Path(data) / "input", DATA / "input") if p.exists()), Path(data) / "input")
         self.results = Path(data) / "processed" / source
         self.log = self.results / "download_log.csv"
         for p in (self.raw, self.monthly):
             p.mkdir(parents=True, exist_ok=True)
+
+    def year_file(self, year):
+        """Compact yearly copy of the monthly values, India only."""
+        return self.packed / f"era5land_{self.source}_{year}.nc"
 
     def month(self, m):
         return self.monthly / f"era5land_{m}.nc"

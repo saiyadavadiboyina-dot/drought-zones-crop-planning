@@ -10,7 +10,7 @@ import config as c
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("step", choices=["download", "indicators", "cluster", "export", "all"])
+    p.add_argument("step", choices=["download", "pack", "indicators", "cluster", "export", "all"])
     p.add_argument("--source", choices=["monthly", "hourly"], required=True)
     p.add_argument("--start", default=c.START)
     p.add_argument("--end", default=c.END)
@@ -20,6 +20,9 @@ def main():
     if a.step in ("download", "all"):
         import ingest
         ingest.run(a.source, a.start, a.end)
+    if a.step == "pack":
+        import indicators
+        indicators.pack(a.source, a.start, a.end)
     if a.step in ("indicators", "all"):
         import indicators
         indicators.run(a.source, a.start, a.end)
